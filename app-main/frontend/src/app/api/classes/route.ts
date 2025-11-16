@@ -25,25 +25,17 @@ export async function POST(request: Request) {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('Flask API error:', {
-        status: response.status,
-        statusText: response.statusText,
-        errorData
-      });
-      throw new Error(errorData.error || errorData.details || `Flask API responded with status: ${response.status}`);
+      throw new Error(errorData.error || `Flask API responded with status: ${response.status}`);
     }
 
     const data = await response.json();
     return NextResponse.json(data);
   } catch (error) {
     console.error('Error creating session:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    console.error('Full error details:', error);
     return NextResponse.json(
       { 
         error: 'Failed to create class session',
-        details: errorMessage,
-        fullError: error instanceof Error ? error.stack : String(error)
+        details: error instanceof Error ? error.message : 'Unknown error'
       },
       { status: 500 }
     );

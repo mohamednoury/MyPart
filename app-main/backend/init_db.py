@@ -109,6 +109,82 @@ def get_table_counts():
         print(f"⚠ Warning: Could not get table counts: {e}")
         return False
 
+
+def create_attendance_table():
+    """Create the attendance table if it doesn't exist.
+
+    This helper will:
+    - Verify `class` and `student` tables exist
+    - Convert them to InnoDB if they are not (foreign keys require InnoDB)
+    - Create the `attendance` table with proper foreign keys
+    """
+    try:
+        from db import Database
+        db_name = DatabaseConfig.DB_NAME
+
+        with Database.get_connection() as conn:
+            cursor = conn.cursor()
+
+            # Check existing relevant tables and engines
+            cursor.execute(
+                "SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = %s AND TABLE_NAME IN ('class','student','attendance')",
+                (db_name,)
+            )
+            rows = cursor.fetchall()
+            existing = {r[0]: r[1] for r in rows}
+
+            if 'attendance' in existing:
+                print("✓ 'attendance' table already exists, skipping creation.")
+                return True
+
+            # Ensure class and student exist
+            missing = [t for t in ('class', 'student') if t not in existing]
+            if missing:
+                print(f"✗ Cannot create attendance table: missing tables: {', '.join(missing)}")
+                return False
+
+            # Convert class and student to InnoDB if they are not InnoDB
+            for tbl in ('class', 'student'):
+                engine = existing.get(tbl)
+                if engine is None:
+                    continue
+                if engine.upper() != 'INNODB':
+                    print(f"Converting table '{tbl}' from {engine} to InnoDB (required for foreign keys)")
+                    try:
+                        cursor.execute(f"ALTER TABLE `{tbl}` ENGINE=InnoDB")
+                    except Exception as e:
+                        print(f"Failed to convert table {tbl} to InnoDB: {e}")
+                        return False
+
+            # Create attendance table with foreign keys
+            create_sql = '''
+CREATE TABLE IF NOT EXISTS `attendance` (
+  `attendance_id` int(11) NOT NULL AUTO_INCREMENT,
+  `class_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `timestamp` datetime DEFAULT CURRENT_TIMESTAMP,
+  `method` varchar(64) DEFAULT NULL,
+  `meta` text DEFAULT NULL,
+  PRIMARY KEY (`attendance_id`),
+  UNIQUE KEY `uniq_attendance` (`class_id`,`student_id`),
+  KEY `idx_class` (`class_id`),
+  KEY `idx_student` (`student_id`),
+  CONSTRAINT `fk_attendance_class` FOREIGN KEY (`class_id`) REFERENCES `class` (`class_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_attendance_student` FOREIGN KEY (`student_id`) REFERENCES `student` (`student_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+'''
+            try:
+                cursor.execute(create_sql)
+                print("✓ 'attendance' table created successfully.")
+            except Exception as e:
+                print(f"✗ Failed to create 'attendance' table: {e}")
+                return False
+
+        return True
+    except Exception as e:
+        print(f"✗ Error creating attendance table: {e}")
+        return False
+
 def main():
     """Main verification function"""
     print("=" * 50)
@@ -131,8 +207,14 @@ def main():
         print("\n✗ Table verification failed. Exiting.")
         sys.exit(1)
     
-    # Step 3: Get table counts
-    print("\n[3/3] Checking table data...")
+    # Step 3: Ensure attendance table exists (create if missing)
+    print("\n[3/4] Ensuring attendance table exists...")
+    created = create_attendance_table()
+    if not created:
+        print("\n✗ Attendance table was not created. Please inspect the errors above.")
+
+    # Step 4: Get table counts
+    print("\n[4/4] Checking table data...")
     get_table_counts()
     
     print("\n" + "=" * 50)

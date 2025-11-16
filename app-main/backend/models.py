@@ -297,6 +297,46 @@ class ClassStudent:
         result = Database.execute_query(query, (class_id, student_id), fetch_one=True)
         return result['count'] > 0 if result else False
 
+
+class Attendance:
+    """Attendance helper functions to record and fetch session attendance."""
+
+    @staticmethod
+    def add_attendance(class_id: int, student_id: int, method: str = None, meta: dict = None) -> bool:
+        """Insert an attendance row for (class_id, student_id).
+
+        Uses INSERT IGNORE behaviour so repeated check-ins don't create duplicates.
+        Returns True if a row was inserted or already exists.
+        """
+        # Store meta as JSON text if provided
+        meta_text = None
+        if meta is not None:
+            try:
+                import json
+                meta_text = json.dumps(meta)
+            except Exception:
+                meta_text = None
+
+        query = """
+            INSERT IGNORE INTO attendance (class_id, student_id, method, meta)
+            VALUES (%s, %s, %s, %s)
+        """
+        affected = Database.execute_update(query, (class_id, student_id, method, meta_text))
+        # execute_update returns number of affected rows; 0 if duplicate ignored
+        return affected >= 0
+
+    @staticmethod
+    def get_attendees_by_class(class_id: int):
+        """Return attendance rows joined with student information for a class."""
+        query = """
+            SELECT s.student_id, s.firstname, s.lastname, s.email, s.filiere, a.timestamp, a.method
+            FROM attendance a
+            JOIN student s ON s.student_id = a.student_id
+            WHERE a.class_id = %s
+            ORDER BY a.timestamp DESC
+        """
+        return Database.execute_query(query, (class_id,))
+
 # Helper function to get all filieres (unique values from student table)
 def get_all_filieres() -> List[str]:
     """Get all unique filieres from the student table"""

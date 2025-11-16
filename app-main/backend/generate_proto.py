@@ -4,6 +4,7 @@ Run this script whenever you modify the .proto files.
 """
 import subprocess
 import os
+import sys
 from pathlib import Path
 
 # Get the backend directory
@@ -29,8 +30,9 @@ for proto_file in proto_files:
     # --python_out: output directory for pb2 files
     # --grpc_python_out: output directory for pb2_grpc files
     # --pyi_out: generate type stubs (optional)
+    # Use the current interpreter to ensure the active virtualenv is used
     cmd = [
-        "python", "-m", "grpc_tools.protoc",
+        sys.executable, "-m", "grpc_tools.protoc",
         f"-I{protos_dir}",
         f"--python_out={generated_dir}",
         f"--grpc_python_out={generated_dir}",

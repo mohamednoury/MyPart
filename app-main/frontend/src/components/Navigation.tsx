@@ -9,7 +9,7 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   // Initialize dark mode from localStorage/system preference
-  const [darkMode, setDarkMode] = useState(false);
+  // const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
     // Initialize dark mode on mount - only run DOM operations
@@ -20,25 +20,21 @@ export default function Navigation() {
     if (shouldBeDark) {
       document.documentElement.classList.add('dark');
     }
-    
-    // Use setTimeout to avoid setState in effect body
-    setTimeout(() => {
-      setDarkMode(shouldBeDark);
-    }, 0);
   }, []);
 
-  const toggleDarkMode = () => {
-    const newDarkMode = !darkMode;
-    setDarkMode(newDarkMode);
-    
-    if (newDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  };
+  // Dark mode toggle function (commented out for now)
+  // const toggleDarkMode = () => {
+  //   const newDarkMode = !darkMode;
+  //   setDarkMode(newDarkMode);
+  //   
+  //   if (newDarkMode) {
+  //     document.documentElement.classList.add('dark');
+  //     localStorage.setItem('theme', 'dark');
+  //   } else {
+  //     document.documentElement.classList.remove('dark');
+  //     localStorage.setItem('theme', 'light');
+  //   }
+  // };
 
   const isActive = (path: string) => pathname === path;
 
@@ -57,7 +53,7 @@ export default function Navigation() {
                 href="/"
                 className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                   isActive('/')
-                    ? 'border-blue-500 text-gray-900 dark:text-white'
+                    ? 'border-cyan-600 text-gray-900 dark:text-white'
                     : 'border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
                 }`}
               >
@@ -67,17 +63,27 @@ export default function Navigation() {
                 href="/students"
                 className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                   isActive('/students')
-                    ? 'border-blue-500 text-gray-900 dark:text-white'
+                    ? 'border-cyan-600 text-gray-900 dark:text-white'
                     : 'border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
                 }`}
               >
                 Étudiants
               </Link>
               <Link
+                href="/sessions"
+                className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
+                  isActive('/sessions')
+                    ? 'border-cyan-600 text-gray-900 dark:text-white'
+                    : 'border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
+                }`}
+              >
+                Sessions
+              </Link>
+              <Link
                 href="/create-session"
                 className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                   isActive('/create-session')
-                    ? 'border-blue-500 text-gray-900 dark:text-white'
+                    ? 'border-cyan-600 text-gray-900 dark:text-white'
                     : 'border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
                 }`}
               >
@@ -126,7 +132,7 @@ export default function Navigation() {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="sm:hidden p-2 rounded-md text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
+              className="sm:hidden p-2 rounded-md text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-500"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
@@ -152,7 +158,7 @@ export default function Navigation() {
               onClick={() => setMobileMenuOpen(false)}
               className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                 isActive('/')
-                  ? 'bg-blue-50 dark:bg-blue-900 border-blue-500 text-blue-700 dark:text-blue-300'
+                  ? 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-600 text-cyan-700 dark:text-cyan-300'
                   : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
               }`}
             >
@@ -163,18 +169,29 @@ export default function Navigation() {
               onClick={() => setMobileMenuOpen(false)}
               className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                 isActive('/students')
-                  ? 'bg-blue-50 dark:bg-blue-900 border-blue-500 text-blue-700 dark:text-blue-300'
+                  ? 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-600 text-cyan-700 dark:text-cyan-300'
                   : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
               }`}
             >
               Étudiants
             </Link>
             <Link
+              href="/sessions"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
+                isActive('/sessions')
+                  ? 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-600 text-cyan-700 dark:text-cyan-300'
+                  : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
+              }`}
+            >
+              Sessions
+            </Link>
+            <Link
               href="/create-session"
               onClick={() => setMobileMenuOpen(false)}
               className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                 isActive('/create-session')
-                  ? 'bg-blue-50 dark:bg-blue-900 border-blue-500 text-blue-700 dark:text-blue-300'
+                  ? 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-600 text-cyan-700 dark:text-cyan-300'
                   : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
               }`}
             >
@@ -185,7 +202,7 @@ export default function Navigation() {
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                 isActive('/setup')
-                  ? 'bg-blue-50 dark:bg-blue-900 border-blue-500 text-blue-700 dark:text-blue-300'
+                  ? 'bg-cyan-50 dark:bg-cyan-900/30 border-cyan-600 text-cyan-700 dark:text-cyan-300'
                   : 'border-transparent text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-white'
               }`}
             >

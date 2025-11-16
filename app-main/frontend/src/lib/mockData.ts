@@ -13,6 +13,18 @@ export interface Filiere {
   filiere: string;
 }
 
+export interface Session {
+  session_id: string;
+  class_id: number;
+  course_name: string;
+  qrcode: string;
+  datetime: string;
+  filiere: string;
+  teacher_id: number;
+  teacher_name: string;
+  is_active: boolean;
+}
+
 // Demo students data
 let mockStudents: Student[] = [
   // Informatique
@@ -46,6 +58,9 @@ const mockFilieres: Filiere[] = [
   { filiere: "Informatique" },
   { filiere: "Marketing" },
 ];
+
+// Demo sessions storage
+let mockSessions: Session[] = [];
 
 // Simple QR code generation (demo)
 function generateDemoQRCode(sessionId: string): string {
@@ -85,14 +100,31 @@ export const mockApi = {
     teacher_id: number;
     filiere: string;
     student_ids: number[];
+    course_name?: string;
   }) => {
     await new Promise(resolve => setTimeout(resolve, 500));
     
     const sessionId = `session_${Date.now()}_${Math.random().toString(36).substring(7)}`;
     const qrcode = generateDemoQRCode(sessionId);
+    const classId = Math.floor(Math.random() * 1000) + 1;
+    
+    // Store the session
+    const newSession: Session = {
+      session_id: sessionId,
+      class_id: classId,
+      course_name: data.course_name || 'Unnamed Course',
+      qrcode,
+      datetime: new Date().toISOString(),
+      filiere: data.filiere,
+      teacher_id: data.teacher_id,
+      teacher_name: 'Prof. Demo',
+      is_active: true,
+    };
+    
+    mockSessions = [...mockSessions, newSession];
     
     return {
-      class_id: Math.floor(Math.random() * 1000) + 1,
+      class_id: classId,
       qrcode,
       datetime: new Date().toISOString(),
       filiere: data.filiere,
@@ -179,5 +211,53 @@ export const mockApi = {
       ...mockStudents.slice(index + 1)
     ];
     return true;
+  },
+
+  // Get all sessions
+  getSessions: async (): Promise<Session[]> => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return [...mockSessions].reverse(); // Return newest first
+  },
+
+  // Get single session by ID
+  getSession: async (sessionId: string): Promise<Session | null> => {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    const session = mockSessions.find(s => s.session_id === sessionId);
+    return session || null;
+  },
+
+  // Delete session
+  deleteSession: async (sessionId: string): Promise<boolean> => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    const index = mockSessions.findIndex(s => s.session_id === sessionId);
+    if (index === -1) return false;
+    
+    mockSessions = [
+      ...mockSessions.slice(0, index),
+      ...mockSessions.slice(index + 1)
+    ];
+    return true;
+  },
+
+  // Toggle session active status
+  toggleSessionStatus: async (sessionId: string): Promise<Session | null> => {
+    await new Promise(resolve => setTimeout(resolve, 200));
+    
+    const index = mockSessions.findIndex(s => s.session_id === sessionId);
+    if (index === -1) return null;
+    
+    const updatedSession = {
+      ...mockSessions[index],
+      is_active: !mockSessions[index].is_active
+    };
+    
+    mockSessions = [
+      ...mockSessions.slice(0, index),
+      updatedSession,
+      ...mockSessions.slice(index + 1)
+    ];
+    
+    return updatedSession;
   },
 };

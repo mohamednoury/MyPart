@@ -19,7 +19,6 @@ export interface Class {
   datetime: Date;
   filiere: string;
   teacher_id: number;
-  class_name?: string;
 }
 
 export interface ClassStudent {
@@ -33,5 +32,4 @@ export interface SessionInfo {
   datetime: string | Date;
   filiere: string;
   session_id: string;
-  class_name?: string;
 }
