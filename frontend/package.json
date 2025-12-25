@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.0",
     "flowbite": "^4.0.0",
     "flowbite-react": "^0.12.10",
     "lucide-react": "^0.553.0",

@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
-import { mockApi } from '@/lib/mockData';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false';
 
 export async function GET(
   request: Request,
@@ -19,19 +17,6 @@ export async function GET(
       );
     }
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const student = await mockApi.getStudent(id);
-      if (!student) {
-        return NextResponse.json(
-          { error: 'Student not found' },
-          { status: 404 }
-        );
-      }
-      return NextResponse.json(student);
-    }
-
-    // Real Flask API (when ready)
     const response = await fetch(`${API_URL}/students/${id}`);
     
     if (!response.ok) {
@@ -82,26 +67,6 @@ export async function PUT(
       );
     }
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const updatedStudent = await mockApi.updateStudent(id, {
-        firstname,
-        lastname,
-        email,
-        filiere
-      });
-      
-      if (!updatedStudent) {
-        return NextResponse.json(
-          { error: 'Student not found' },
-          { status: 404 }
-        );
-      }
-      
-      return NextResponse.json(updatedStudent);
-    }
-
-    // Real Flask API (when ready)
     const response = await fetch(`${API_URL}/students/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -147,21 +112,6 @@ export async function DELETE(
       );
     }
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const success = await mockApi.deleteStudent(id);
-      
-      if (!success) {
-        return NextResponse.json(
-          { error: 'Student not found' },
-          { status: 404 }
-        );
-      }
-      
-      return NextResponse.json({ message: 'Student deleted successfully' });
-    }
-
-    // Real Flask API (when ready)
     const response = await fetch(`${API_URL}/students/${id}`, {
       method: 'DELETE'
     });

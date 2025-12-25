@@ -1,32 +1,32 @@
 import { NextResponse } from 'next/server';
+import { getGrpcClient, SessionListResponse } from '@/lib/grpcClient';
+import { ServiceError } from '@grpc/grpc-js';
 
 export const dynamic = 'force-dynamic';
 
-// GET /api/sessions - Get all sessions
 export async function GET() {
   try {
-    const base = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:5000';
-    const res = await fetch(`${base}/api/classes`, {
-      // Next.js server runtime; no CORS needed
-      method: 'GET',
-      // Optionally increase timeout/revalidate as needed
-      // cache: 'no-store',
+    const client = getGrpcClient();
+
+    const data = await new Promise<SessionListResponse>((resolve, reject) => {
+      client.GetSessions({}, (err: ServiceError | null, response: SessionListResponse) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(response);
+        }
+      });
     });
 
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      return NextResponse.json(
-        { error: err.error || 'Failed to fetch sessions from backend' },
-        { status: res.status }
-      );
-    }
+    return NextResponse.json(data.sessions);
 
-    const sessions = await res.json();
-    return NextResponse.json(sessions);
   } catch (error) {
-    console.error('Error fetching sessions:', error);
+    // Type assertion for the error to access properties safely
+    const grpcError = error as ServiceError;
+    console.error('gRPC Error:', grpcError);
+    
     return NextResponse.json(
-      { error: 'Failed to fetch sessions' },
+      { error: grpcError.details || 'Failed to fetch sessions via gRPC' },
       { status: 500 }
     );
   }

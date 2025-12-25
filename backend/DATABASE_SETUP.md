@@ -24,7 +24,7 @@ Create a `.env` file in the project root with the following content:
 ```env
 # Database Configuration for MariaDB/MySQL (WampServer)
 DB_HOST=127.0.0.1
-DB_PORT=3307
+DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=school_management

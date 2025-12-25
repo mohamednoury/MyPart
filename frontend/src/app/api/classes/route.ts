@@ -1,20 +1,11 @@
 import { NextResponse } from 'next/server';
-import { mockApi } from '@/lib/mockData';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false'; // Default to mock data
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const result = await mockApi.createClass(body);
-      return NextResponse.json(result);
-    }
-
-    // Real Flask API (when ready)
     const response = await fetch(`${API_URL}/classes`, {
       method: 'POST',
       headers: {

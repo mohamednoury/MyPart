@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rservice.proto\x12\tmyservice\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x1d\n\nHelloReply\x12\x0f\n\x07message\x18\x01 \x01(\t2E\n\x07Greeter\x12:\n\x08SayHello\x12\x17.myservice.HelloRequest\x1a\x15.myservice.HelloReplyb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rservice.proto\x12\tmyservice\"\x1c\n\x0cHelloRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x1d\n\nHelloReply\x12\x0f\n\x07message\x18\x01 \x01(\t\"\x07\n\x05\x45mpty\"\x8e\x01\n\x07Session\x12\x12\n\nsession_id\x18\x01 \x01(\t\x12\x13\n\x0b\x63ourse_name\x18\x02 \x01(\t\x12\x0f\n\x07\x66iliere\x18\x03 \x01(\t\x12\x10\n\x08\x64\x61tetime\x18\x04 \x01(\t\x12\x14\n\x0cteacher_name\x18\x05 \x01(\t\x12\x0e\n\x06qrcode\x18\x06 \x01(\t\x12\x11\n\tis_active\x18\x07 \x01(\x08\"3\n\x0bSessionList\x12$\n\x08sessions\x18\x01 \x03(\x0b\x32\x12.myservice.Session2~\n\x07Greeter\x12:\n\x08SayHello\x12\x17.myservice.HelloRequest\x1a\x15.myservice.HelloReply\x12\x37\n\x0bGetSessions\x12\x10.myservice.Empty\x1a\x16.myservice.SessionListb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,6 +35,12 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_HELLOREQUEST']._serialized_end=56
   _globals['_HELLOREPLY']._serialized_start=58
   _globals['_HELLOREPLY']._serialized_end=87
-  _globals['_GREETER']._serialized_start=89
-  _globals['_GREETER']._serialized_end=158
+  _globals['_EMPTY']._serialized_start=89
+  _globals['_EMPTY']._serialized_end=96
+  _globals['_SESSION']._serialized_start=99
+  _globals['_SESSION']._serialized_end=241
+  _globals['_SESSIONLIST']._serialized_start=243
+  _globals['_SESSIONLIST']._serialized_end=294
+  _globals['_GREETER']._serialized_start=296
+  _globals['_GREETER']._serialized_end=422
 # @@protoc_insertion_point(module_scope)

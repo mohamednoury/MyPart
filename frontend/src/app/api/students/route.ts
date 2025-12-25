@@ -1,21 +1,12 @@
 import { NextResponse } from 'next/server';
-import { mockApi } from '@/lib/mockData';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== 'false'; // Default to mock data
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const filiere = searchParams.get('filiere');
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const students = await mockApi.getStudents(filiere || undefined);
-      return NextResponse.json(students);
-    }
-
-    // Real Flask API (when ready)
     const flaskUrl = filiere 
       ? `${API_URL}/students?filiere=${encodeURIComponent(filiere)}`
       : `${API_URL}/students`;
@@ -52,13 +43,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Use mock data for demo
-    if (USE_MOCK_DATA) {
-      const newStudent = await mockApi.createStudent({ firstname, lastname, email, filiere });
-      return NextResponse.json(newStudent, { status: 201 });
-    }
-
-    // Real Flask API (when ready)
     const response = await fetch(`${API_URL}/students`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

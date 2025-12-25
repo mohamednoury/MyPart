@@ -4,6 +4,7 @@ package myservice;
 
 service Greeter {
   rpc SayHello (HelloRequest) returns (HelloReply);
+  rpc GetSessions (Empty) returns (SessionList);
 }
 
 message HelloRequest {
@@ -12,4 +13,21 @@ message HelloRequest {
 
 message HelloReply {
   string message = 1;
+}
+
+message Empty {}
+
+// Updated to match your Frontend exactly
+message Session {
+  string session_id = 1;   // Changed to string to support .toLowerCase()
+  string course_name = 2;
+  string filiere = 3;
+  string datetime = 4;     // Changed from 'date' to 'datetime'
+  string teacher_name = 5;
+  string qrcode = 6;       // Added qrcode
+  bool is_active = 7;      // Added is_active
+}
+
+message SessionList {
+  repeated Session sessions = 1;
 }
