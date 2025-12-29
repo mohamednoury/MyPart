@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* 1. Custom Variant for Dark Mode
+   This connects Tailwind's 'dark:' modifier to the 'dark' class on the HTML tag. 
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. Theme Configuration 
+   Defining colors here automatically creates utilities like 'text-primary', 'bg-primary', etc.
+*/
+@theme {
+  --color-primary: #0891b2;
+  --color-primary-hover: #0e7490;
+  --color-primary-light: #06b6d4;
+  
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+}
+
+/* 3. CSS Variables for Global Layout
+   We only keep the variables used for the main body background/text color.
+*/
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1f2937;
+}
+
+/* Dark mode overrides */
+.dark {
+  color-scheme: dark;
+  --background: #111827;
+  --foreground: #f9fafb;
+}
+
+/* 4. Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* NOTE: We removed the manual .text-primary, .bg-primary classes 
+   and the grayscale variables because Tailwind v4 handles them 
+   automatically via the @theme block and standard utilities.
+*/

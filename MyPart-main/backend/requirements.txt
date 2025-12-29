@@ -1,0 +1,8 @@
+flask
+flask-cors
+grpcio
+grpcio-tools
+pymysql
+python-dotenv
+qrcode[pil]
+mysql-connector-python
